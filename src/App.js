@@ -25,6 +25,11 @@ function App() {
   }
 
   const toggleMode = () => {
+      if (theme) {
+        // If theme is active, block dark/light toggle
+        showAlert("Disable the current theme to switch dark/light mode", "warning");
+        return;
+      }
     const newMode = mode === 'light' ? 'dark' : 'light';
     setMode(newMode);
     setText(`Enable ${newMode === 'light' ? 'Dark' : 'Light'} Mode`);
@@ -48,6 +53,7 @@ function App() {
     }
   };
   const selectTheme = (theme) => {
+    
     if (theme === 'pastel') {
       const newPastelState = !isPastel;
       setIsPastel(newPastelState);
@@ -55,6 +61,7 @@ function App() {
 
       if (newPastelState) {
         setTheme('pastel');
+        setMode('light'); // force light mode
         document.body.style.backgroundColor = '#b8e0d2';
         showAlert('Pastel theme has been enabled', 'success');
       } else {
@@ -66,9 +73,11 @@ function App() {
       const newBluishState = !isBluish;
       setIsBluish(newBluishState);
       setIsPastel(false); // turn off pastel if bluish is on
+      setMode('light');
 
       if (newBluishState) {
         setTheme('bluish');
+        setMode('light'); // force light mode
         document.body.style.backgroundColor = 'blue';
         showAlert('Bluish theme has been enabled', 'success');
       } else {

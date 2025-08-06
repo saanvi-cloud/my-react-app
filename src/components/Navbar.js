@@ -34,7 +34,14 @@ export default function Navbar(props) {
           </div>
 
           <div className={`form-check form-switch text-${props.theme === 'pastel' || props.theme === 'bluish' || props.mode === 'light' ? 'dark' : 'light'}`}>
-            <input className="form-check-input" onChange={props.toggleMode} type="checkbox" id="flexSwitchCheckDefault" checked={props.mode === 'dark'} />
+            <input
+              className="form-check-input"
+              onChange={props.toggleMode}
+              type="checkbox"
+              id="flexSwitchCheckDefault"
+              checked={props.mode === 'dark'}
+              disabled={props.theme !== null} // disable toggle if theme is active
+            />
             <label className="form-check-label" htmlFor="flexSwitchCheckDefault">{props.text}</label>
           </div>
         </div>
