@@ -10,7 +10,10 @@ function App() {
   const [mode, setMode] = useState('light'); //whether dark mode is enabled or not
   const [text, setText] = useState('Enable Dark Mode');
   const [alert, setAlert] = useState(null); //text
-  //const [theme, setTheme] = useState(null); //theme
+  const [isPastel, setIsPastel] = useState(false);
+  const [isBluish, setIsBluish] = useState(false);
+  const [theme, setTheme] = useState(null);
+
   const showAlert = (message, type) => {
     setAlert({
       msg: message,
@@ -22,35 +25,70 @@ function App() {
   }
 
   const toggleMode = () => {
-    if (mode === 'light') {
-      setMode('dark');
-      setText('Enable Light Mode');
-      document.body.style.backgroundColor = 'rgb(14 30 47)';
-      showAlert('Dark mode has been enabled', 'success');
+    const newMode = mode === 'light' ? 'dark' : 'light';
+    setMode(newMode);
+    setText(`Enable ${newMode === 'light' ? 'Dark' : 'Light'} Mode`);
+    showAlert(`${newMode.charAt(0).toUpperCase() + newMode.slice(1)} mode has been enabled`, 'success');
+
+    if (!theme) {
+      // use newMode directly here instead of mode
+      if (newMode === 'dark') {
+        document.body.style.backgroundColor = '#0e1e2f';
+      } else {
+        document.body.style.backgroundColor = 'white';
+      }
     }
-    else {
-      setMode('light');
-      setText('Enable Dark Mode');
+  };
+
+  const applyModeBackground = (targetMode) => {
+    if (targetMode === 'dark') {
+      document.body.style.backgroundColor = '#0e1e2f';
+    } else {
       document.body.style.backgroundColor = 'white';
-      showAlert('Light mode has been enabled','success');
     }
-  }
-  /*const selectTheme = (theme) => {
+  };
+  const selectTheme = (theme) => {
     if (theme === 'pastel') {
-      setTheme('pastel');
-      document.body.style.backgroundColor = '#b8e0d2';
-      showAlert('Pastel theme has been enabled','success');
+      const newPastelState = !isPastel;
+      setIsPastel(newPastelState);
+      setIsBluish(false); // turn off bluish if pastel is on
+
+      if (newPastelState) {
+        setTheme('pastel');
+        document.body.style.backgroundColor = '#b8e0d2';
+        showAlert('Pastel theme has been enabled', 'success');
+      } else {
+        setTheme(null);
+        applyModeBackground(mode);
+      }
+    } 
+    else if (theme === 'bluish') {
+      const newBluishState = !isBluish;
+      setIsBluish(newBluishState);
+      setIsPastel(false); // turn off pastel if bluish is on
+
+      if (newBluishState) {
+        setTheme('bluish');
+        document.body.style.backgroundColor = 'blue';
+        showAlert('Bluish theme has been enabled', 'success');
+      } else {
+        setTheme(null);
+        applyModeBackground(mode);
+      }
     }
-    else if(theme === 'bluish'){
-      setTheme('bluish');
-      document.body.style.backgroundColor = 'blue';
-      showAlert('Bluish theme has been enabled','success');
-    }
-  }*/
+  };
+
   return (
     <>
     
-    <Navbar title="title" mode={mode} /*theme={theme} selectTheme={selectTheme}*/ text={text} toggleMode={toggleMode} />
+    <Navbar
+      title="title"
+      mode={mode}
+      theme={theme}
+      selectTheme={selectTheme}
+      toggleMode={toggleMode}
+      text={text}
+    />
     <Alert alert={alert}/>
     <div className="container my - 3">
       <TextForm heading = "Enter your text here" mode={mode} showAlert={showAlert} />

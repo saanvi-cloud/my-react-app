@@ -34,10 +34,10 @@ export default function TextForm(props) {
   }
   return (
     <>
-    <div className='container' style={{color: props.mode === 'light'?'black':'white'}}>
+    <div className='container' style={{color: props.mode === 'light' || props.theme === 'pastel' || props.theme === 'bluish' ? 'black' : 'white'}}>
       <h1>{props.heading}</h1>
       <div className = "mb-3">
-        <textarea className = "form-control" value = {text} onChange = {handleOnChange} style={{backgroundColor: props.mode === 'light'?'white':'#212529', color: props.mode === 'light'?'black':'white'}} id="myBox" rows="8"></textarea>
+        <textarea className = "form-control" value = {text} onChange = {handleOnChange} style={{backgroundColor: props.mode === 'light' || props.theme === 'pastel' || props.theme === 'bluish' ?'white':'#212529', color: props.mode === 'light' || props.theme === 'pastel' || props.theme === 'bluish' ?'black':'white'}} id="myBox" rows="8"></textarea>
       </div>
       <button className={`btn mx-1 ${props.mode === 'light'?'custom-button-light':'custom-button-dark'}`} onClick = {handleUpClick}>Convert to Uppercase</button>
       <button className={`btn mx-1 ${props.mode === 'light'?'custom-button-light':'custom-button-dark'}`} onClick = {handleLowClick}>Convert to Lowercase</button>
@@ -46,7 +46,7 @@ export default function TextForm(props) {
       <button className={`btn mx-1 ${props.mode === 'light'?'custom-button-light':'custom-button-dark'}`} onClick = {handleClearClick}>Clear</button>
 
     </div>
-    <div className ="container my-3" style={{color: props.mode === 'light'?'black':'white'}}>
+    <div className ="container my-3" style={{color: props.mode === 'light' || props.theme === 'pastel' || props.theme === 'bluish' ?'black':'white'}}>
       <h1>Your text summary</h1>
       <p>{text.split(" ").length} words and {text.length} characters</p>
       <p>{0.008 * text.split(" ").length} Minutes read</p>

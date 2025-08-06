@@ -23,37 +23,20 @@ export default function Navbar(props) {
             <input className ="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
             <button className ="btn btn-outline-primary" type="submit">Search</button>
           </form>*/}
-          {/*<div className={`form-check form-switch text-${
-            props.mode === 'light' || 
-            props.mode === 'pastel' || 
-            props.mode === 'bluish' ? 
-            'dark': 'light'}`}>
-            <input className="form-check-input" onClick={() => props.selectTheme('pastel')} type="checkbox" role="switch" id="switchCheckDefault"/>
+          <div className={`form-check form-switch text-${(props.theme === 'pastel' || props.theme === 'bluish' || props.mode === 'light') ? 'dark' : 'light'}`}>
+            <input className="form-check-input" onChange={() => props.selectTheme('pastel')} type="checkbox" role="switch" id="switchCheckDefault" checked={props.theme === 'pastel'} />
             <label className="form-check-label" htmlFor="switchCheckDefault">Pastel Theme</label>
           </div>
-          <div className={`form-check form-switch text-${
-            props.mode === 'light' || 
-            props.mode === 'pastel' || 
-            props.mode === 'bluish' ? 
-            'dark': 'light'}`}>
-            <input className="form-check-input" onClick={() => props.selectTheme('bluish')} type="checkbox" role="switch" id="switchCheckChecked"/>
-            <label className="form-check-label" htmlFor="switchCheckChecked">Bluish Theme</label>
-          </div>*/}
-          <div className={`form-check form-switch text-${
-            props.mode === 'light'? 'black': 'white'}`}>
-            <input className="form-check-input" onClick={props.toggleMode} type="checkbox" id="flexSwitchCheckDefault" />
+
+          <div className={`form-check form-switch text-${(props.theme === 'pastel' || props.theme === 'bluish' || props.mode === 'light') ? 'dark' : 'light'}`}>
+            <input className="form-check-input" onChange={() => props.selectTheme('bluish')} type="checkbox" role="switch" id="switchCheckDefault" checked={props.theme === 'bluish'} />
+            <label className="form-check-label" htmlFor="switchCheckDefault">Bluish Theme</label>
+          </div>
+
+          <div className={`form-check form-switch text-${props.theme === 'pastel' || props.theme === 'bluish' || props.mode === 'light' ? 'dark' : 'light'}`}>
+            <input className="form-check-input" onChange={props.toggleMode} type="checkbox" id="flexSwitchCheckDefault" checked={props.mode === 'dark'} />
             <label className="form-check-label" htmlFor="flexSwitchCheckDefault">{props.text}</label>
           </div>
-          {/*
-          <div class={`form-check form-check-inline text-${props.theme === 'pastel'?'dark':'light'}`}>
-            <input class="form-check-input pastel" onClick={() => props.selectTheme('pastel')} type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1"/>
-            <label class="form-check-label" for="inlineRadio1">Pastel Theme</label>
-          </div>
-          <div class={`form-check form-check-inline text-${props.theme === 'bluish'?'dark':'light'}`}>
-            <input class="form-check-input bluish" onClick={() => props.selectTheme('bluish')} type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2"/>
-            <label class="form-check-label" for="inlineRadio2">Bluish Theme</label>
-          </div>
-          */}
         </div>
       </div>
     </nav>
