@@ -1,0 +1,21 @@
+.custom-button-dark{
+  background-color: #750f00;
+  color: white;
+}
+.custom-button-dark:hover{
+  background-color: #956159fc;
+  color: white;
+}
+.custom-button-light{
+  background-color: #0dcaf0;
+  /*background-color: #8ca2c6;*/
+  color: white;
+}
+.custom-button-light:hover{
+  /*background-color: #95b7d1;*/
+  background-color: #0dcaf078;
+  color: white;
+}
+/*.btn {
+  background-color: #750f00;
+}*/
