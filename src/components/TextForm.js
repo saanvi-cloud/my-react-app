@@ -32,21 +32,34 @@ export default function TextForm(props) {
     setText(newText)
     props.showAlert("Text cleared", "success");
   }
+  let textColor = 'white';
+  if (props.theme === 'pastel') textColor = '#97875b';
+  else if (props.theme === 'bluish') textColor = '#a92a36';
+  else if (props.mode === 'light') textColor = 'black';
+
+  let buttonTheme = 'dark';
+  if (props.theme === 'pastel') buttonTheme = 'pastel';
+  else if (props.theme === 'bluish') buttonTheme = 'bluish';
+  else if (props.mode === 'light') buttonTheme = 'light';
   return (
     <>
-    <div className='container' style={{color: props.mode === 'light' || props.theme === 'pastel' || props.theme === 'bluish' ? 'black' : 'white'}}>
+    <div className='container' style={{color: textColor}}>
       <h1>{props.heading}</h1>
       <div className = "mb-3">
-        <textarea className = "form-control" value = {text} onChange = {handleOnChange} style={{backgroundColor: props.mode === 'light' || props.theme === 'pastel' || props.theme === 'bluish' ?'white':'#212529', color: props.mode === 'light' || props.theme === 'pastel' || props.theme === 'bluish' ?'black':'white'}} id="myBox" rows="8"></textarea>
+        <textarea className = "form-control" value = {text} onChange = {handleOnChange} style={{
+          backgroundColor: props.mode === 'light'|| props.theme === 'pastel'|| props.theme === 'bluish' ?'#e2ebf3fc':'#212529', 
+          color: textColor}} 
+          id="myBox" rows="8">
+        </textarea>
       </div>
-      <button className={`btn mx-1 ${props.mode === 'light'?'custom-button-light':'custom-button-dark'}`} onClick = {handleUpClick}>Convert to Uppercase</button>
-      <button className={`btn mx-1 ${props.mode === 'light'?'custom-button-light':'custom-button-dark'}`} onClick = {handleLowClick}>Convert to Lowercase</button>
-      <button className={`btn mx-1 ${props.mode === 'light'?'custom-button-light':'custom-button-dark'}`} onClick = {handleSentenceClick}>Convert to Sentence case</button>
-      <button className={`btn mx-1 ${props.mode === 'light'?'custom-button-light':'custom-button-dark'}`} onClick = {handleTitleClick}>Convert to Title case</button>
-      <button className={`btn mx-1 ${props.mode === 'light'?'custom-button-light':'custom-button-dark'}`} onClick = {handleClearClick}>Clear</button>
+      <button className={`btn mx-1 custom-button-${buttonTheme}`} onClick = {handleUpClick}>Convert to Uppercase</button>
+      <button className={`btn mx-1 custom-button-${buttonTheme}`} onClick = {handleLowClick}>Convert to Lowercase</button>
+      <button className={`btn mx-1 custom-button-${buttonTheme}`} onClick = {handleSentenceClick}>Convert to Sentence case</button>
+      <button className={`btn mx-1 custom-button-${buttonTheme}`} onClick = {handleTitleClick}>Convert to Title case</button>
+      <button className={`btn mx-1 custom-button-${buttonTheme}`} onClick = {handleClearClick}>Clear</button>
 
     </div>
-    <div className ="container my-3" style={{color: props.mode === 'light' || props.theme === 'pastel' || props.theme === 'bluish' ?'black':'white'}}>
+    <div className ="container my-3 " style={{color: textColor}}>
       <h1>Your text summary</h1>
       <p>{text.split(" ").length} words and {text.length} characters</p>
       <p>{0.008 * text.split(" ").length} Minutes read</p>

@@ -25,11 +25,11 @@ function App() {
   }
 
   const toggleMode = () => {
-      if (theme) {
-        // If theme is active, block dark/light toggle
-        showAlert("Disable the current theme to switch dark/light mode", "warning");
-        return;
-      }
+    if (theme) {
+      // If theme is active, block dark/light toggle
+      showAlert("Disable the current theme to switch dark/light mode", "warning");
+      return;
+    }
     const newMode = mode === 'light' ? 'dark' : 'light';
     setMode(newMode);
     setText(`Enable ${newMode === 'light' ? 'Dark' : 'Light'} Mode`);
@@ -62,7 +62,7 @@ function App() {
       if (newPastelState) {
         setTheme('pastel');
         setMode('light'); // force light mode
-        document.body.style.backgroundColor = '#b8e0d2';
+        document.body.style.backgroundColor = 'rgba(189, 224, 254, 1)';
         showAlert('Pastel theme has been enabled', 'success');
       } else {
         setTheme(null);
@@ -78,7 +78,7 @@ function App() {
       if (newBluishState) {
         setTheme('bluish');
         setMode('light'); // force light mode
-        document.body.style.backgroundColor = 'blue';
+        document.body.style.backgroundColor = '#76c893';
         showAlert('Bluish theme has been enabled', 'success');
       } else {
         setTheme(null);
@@ -100,7 +100,7 @@ function App() {
     />
     <Alert alert={alert}/>
     <div className="container my - 3">
-      <TextForm heading = "Enter your text here" mode={mode} showAlert={showAlert} />
+      <TextForm heading = "Enter your text here" mode={mode} theme={theme} showAlert={showAlert} />
     </div>
     </>
   );

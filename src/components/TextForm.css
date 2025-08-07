@@ -16,6 +16,26 @@
   background-color: #0dcaf078;
   color: white;
 }
+.custom-button-pastel{
+  background-color: #cdb4db;
+  /*background-color: #8ca2c6;*/
+  color: white;
+}
+.custom-button-pastel:hover{
+  /*background-color: #95b7d1;*/
+  background-color: #d5c5df;
+  color: black;
+}
+.custom-button-bluish{
+  background-color: #34a0a4;
+  /*background-color: #8ca2c6;*/
+  color: white;
+}
+.custom-button-bluish:hover{
+  /*background-color: #95b7d1;*/
+  background-color: #51bdc1ed;
+  color: #184e77;
+}
 /*.btn {
   background-color: #750f00;
 }*/

@@ -2,6 +2,10 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 export default function Navbar(props) {
+    let textColor = 'white';
+    if (props.theme === 'pastel') textColor = 'black';
+    else if (props.theme === 'bluish') textColor = 'black';
+    else if (props.mode === 'light') textColor = 'black';
   return (
     <>
     <nav className ={`navbar navbar-expand-lg navbar-${props.mode} bg-${props.mode}`}>
@@ -23,17 +27,17 @@ export default function Navbar(props) {
             <input className ="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
             <button className ="btn btn-outline-primary" type="submit">Search</button>
           </form>*/}
-          <div className={`form-check form-switch text-${(props.theme === 'pastel' || props.theme === 'bluish' || props.mode === 'light') ? 'dark' : 'light'}`}>
+          <div className={`form-check form-switch text-${textColor}`}>
             <input className="form-check-input" onChange={() => props.selectTheme('pastel')} type="checkbox" role="switch" id="switchCheckDefault" checked={props.theme === 'pastel'} />
             <label className="form-check-label" htmlFor="switchCheckDefault">Pastel Theme</label>
           </div>
 
-          <div className={`form-check form-switch text-${(props.theme === 'pastel' || props.theme === 'bluish' || props.mode === 'light') ? 'dark' : 'light'}`}>
+          <div className={`form-check form-switch text-${textColor}`}>
             <input className="form-check-input" onChange={() => props.selectTheme('bluish')} type="checkbox" role="switch" id="switchCheckDefault" checked={props.theme === 'bluish'} />
             <label className="form-check-label" htmlFor="switchCheckDefault">Bluish Theme</label>
           </div>
 
-          <div className={`form-check form-switch text-${props.theme === 'pastel' || props.theme === 'bluish' || props.mode === 'light' ? 'dark' : 'light'}`}>
+          <div className={`form-check form-switch text-${textColor}`}>
             <input
               className="form-check-input"
               onChange={props.toggleMode}
